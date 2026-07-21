@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>晋蒙环线自驾攻略 · 2026年7月31日-8月9日 · 呼和浩特亲子版</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, #f7f3eb 0%, #e8efe4 100%);
+            color: #333; line-height: 1.8; min-height: 100vh;
+        }
+        .header {
+            background: linear-gradient(135deg, #c45c26 0%, #2d6a4f 100%);
+            color: white; padding: 60px 20px; text-align: center;
+            position: relative; overflow: hidden;
+        }
+        .header::before {
+            content: ''; position: absolute; inset: 0;
+            background: radial-gradient(circle at 20% 80%, rgba(255,255,255,0.12) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 20%, rgba(255,255,255,0.08) 0%, transparent 40%);
+        }
+        .header h1 { font-size: 2.2em; margin-bottom: 10px; position: relative; }
+        .header .subtitle { font-size: 1.1em; opacity: 0.92; position: relative; }
+        .container { max-width: 960px; margin: 0 auto; padding: 40px 20px; }
+        .card {
+            background: white; border-radius: 20px; padding: 30px;
+            margin-bottom: 30px; box-shadow: 0 5px 20px rgba(0,0,0,0.07);
+        }
+        .card-title {
+            font-size: 1.45em; color: #c45c26; margin-bottom: 20px;
+            display: flex; align-items: center; gap: 10px; font-weight: 700;
+        }
+        .info-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px;
+        }
+        .info-item { background: #faf6f0; padding: 15px; border-radius: 12px; }
+        .info-item .label { font-size: 0.85em; color: #888; margin-bottom: 5px; }
+        .info-item .value { font-size: 1.05em; font-weight: 600; color: #333; }
+        .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+        .tag {
+            background: #2d6a4f; color: white; padding: 5px 12px;
+            border-radius: 20px; font-size: 0.85em;
+        }
+        .tag.orange { background: #c45c26; }
+        .table-wrap { overflow-x: auto; margin-top: 12px; }
+        table {
+            width: 100%; border-collapse: collapse; font-size: 0.92em; margin-top: 12px;
+        }
+        th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid #eee; }
+        th { background: #faf6f0; color: #c45c26; font-weight: 600; }
+        tr:hover td { background: #fdfcfa; }
+        .meet-table td:first-child { font-weight: 600; color: #2d6a4f; }
+        .timeline { position: relative; padding-left: 30px; }
+        .timeline::before {
+            content: ''; position: absolute; left: 10px; top: 0; bottom: 0; width: 3px;
+            background: linear-gradient(180deg, #c45c26 0%, #2d6a4f 100%); border-radius: 3px;
+        }
+        .timeline-item { position: relative; padding-bottom: 36px; }
+        .timeline-item:last-child { padding-bottom: 0; }
+        .timeline-item::before {
+            content: ''; position: absolute; left: -26px; top: 5px;
+            width: 15px; height: 15px; background: #c45c26; border-radius: 50%;
+            border: 3px solid white; box-shadow: 0 0 0 3px #c45c26;
+        }
+        .timeline-item.meet::before { background: #2d6a4f; box-shadow: 0 0 0 3px #2d6a4f; }
+        .timeline-date { font-weight: 700; color: #c45c26; font-size: 1.08em; margin-bottom: 6px; }
+        .timeline-date.meet { color: #2d6a4f; }
+        .timeline-content { color: #555; line-height: 1.85; }
+        .timeline-meta {
+            display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0;
+        }
+        .meta-chip {
+            background: #f0f4ef; color: #2d6a4f; padding: 3px 10px;
+            border-radius: 12px; font-size: 0.82em; font-weight: 600;
+        }
+        .meta-chip.warn { background: #fff3e0; color: #c45c26; }
+        .meta-chip.highway { background: #e3f2fd; color: #1976d2; }
+        .meta-chip.national { background: #e8f5e9; color: #388e3c; }
+        .highlight-box {
+            background: linear-gradient(135deg, #fff8e6 0%, #fff3cd 100%);
+            border-left: 4px solid #f0a500; padding: 18px 20px;
+            border-radius: 0 14px 14px 0; margin: 16px 0;
+        }
+        .highlight-box h3 { color: #c77900; margin-bottom: 8px; font-size: 1em; }
+        .highlight-box.red {
+            background: linear-gradient(135deg, #ffebee 0%, #ffcdd2 100%);
+            border-left-color: #e53935;
+        }
+        .highlight-box.red h3 { color: #c62828; }
+        .highlight-box.green {
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+            border-left-color: #43a047;
+        }
+        .highlight-box.green h3 { color: #2e7d32; }
+        .highlight-box.blue {
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            border-left-color: #1976d2;
+        }
+        .highlight-box.blue h3 { color: #1565c0; }
+        .checklist { list-style: none; margin-top: 10px; }
+        .checklist li { padding: 6px 0; color: #555; }
+        .checklist li::before { content: '☐ '; color: #c45c26; font-weight: bold; }
+        .footer { text-align: center; padding: 40px 20px; color: #888; }
+        .price-note { font-size: 0.85em; color: #888; margin-top: 12px; line-height: 1.7; }
+        .route-line {
+            background: #f8faf8; padding: 14px 16px; border-radius: 12px;
+            margin: 10px 0; font-size: 0.95em; color: #444;
+            border-left: 3px solid #c45c26;
+        }
+        .route-line strong { color: #c45c26; }
+        .road-type { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 0.82em; margin-right: 4px; font-weight: 600; }
+        .road-type.highway { background: #e3f2fd; color: #1976d2; }
+        .road-type.national { background: #e8f5e9; color: #388e3c; }
+        .kid-tip-inline {
+            background: linear-gradient(135deg, #f3e5f5 0%, #e1bee7 100%);
+            border-left: 4px solid #9c27b0; padding: 12px 16px;
+            border-radius: 0 12px 12px 0; margin: 12px 0 0; font-size: 0.9em;
+        }
+        .kid-tip-inline h4 { color: #6a1b9a; margin-bottom: 6px; font-size: 0.95em; }
+        @media (max-width: 600px) {
+            .header h1 { font-size: 1.6em; }
+            .card { padding: 20px; }
+            table { font-size: 0.82em; }
+            th, td { padding: 8px 6px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🏔️ 晋蒙环线自驾攻略</h1>
+        <p class="subtitle">2026年7月31日 - 8月9日 · 呼和浩特进出 · 亲子版</p>
+    </div>
+
+    <div class="container">
+        <!-- 基本信息 -->
+        <div class="card">
+            <div class="card-title">🌏 行程概览</div>
+            <div class="info-grid">
+                <div class="info-item"><div class="label">出行天数</div><div class="value">10 天</div></div>
+                <div class="info-item"><div class="label">类型</div><div class="value">三组汇合 · 双车自驾</div></div>
+                <div class="info-item"><div class="label">总里程</div><div class="value">约 1,800~2,200 km</div></div>
+                <div class="info-item"><div class="label">成员C行程</div><div class="value">7/31 飞呼市 → 8/1~4 亲子周边 → 8/5 会合</div></div>
+                <div class="info-item"><div class="label">租车</div><div class="value">8/1 呼市取 → 8/8 呼市还</div></div>
+                <div class="info-item"><div class="label">天气</div><div class="value">草原 18~28°C · 沙漠更热 · 紫外线强</div></div>
+                <div class="info-item"><div class="label">攻略修订</div><div class="value">2026-07-19</div></div>
+            </div>
+            <div class="highlight-box green" style="margin-top: 16px;">
+                <h3>本次调整要点</h3>
+                <p>成员C（带 4 岁 + 8 岁女童）<strong>7/31 直飞呼和浩特</strong>，避开大同云冈石窟；<strong>8/1~8/4 在呼市周边沙漠+草原</strong>轻松自驾；<strong>8/5 在呼市与大部队会合</strong>，共同走火山、黄花沟、敕勒川。</p>
+            </div>
+            <div class="tags" style="margin-top: 18px;">
+                <span class="tag">#响沙湾</span>
+                <span class="tag">#苏泊罕草原</span>
+                <span class="tag orange">#乌兰哈达火山</span>
+                <span class="tag">#黄花沟</span>
+                <span class="tag">#敕勒川草原</span>
+                <span class="tag">#亲子自驾</span>
+            </div>
+        </div>
+
+        <!-- 总览表格 -->
+        <div class="card">
+            <div class="card-title">📅 全程总览表（给亲戚看）</div>
+            <div class="table-wrap">
+            <table>
+                <tr><th>日期</th><th>星期</th><th>成员A/B（原行程）</th><th>成员C（亲子）</th><th>住宿区域</th><th>会合点</th></tr>
+                <tr><td>7/31</td><td>五</td><td>台怀镇 · 会合1</td><td>南京 ✈️ 呼和浩特</td><td>呼市东站欢阁酒店（已定）</td><td>—</td></tr>
+                <tr><td>8/1</td><td>六</td><td>五台山 Day1</td><td>9:00 取车 → 响沙湾</td><td>达拉特旗</td><td>—</td></tr>
+                <tr><td>8/2</td><td>日</td><td>黛螺顶 → 浑源</td><td>响沙湾一日</td><td>鄂尔多斯东胜区</td><td>—</td></tr>
+                <tr><td>8/3</td><td>一</td><td>悬空寺 + 恒山</td><td>苏泊罕草原</td><td>东胜/伊金霍洛旗</td><td>—</td></tr>
+                <tr><td>8/4</td><td>二</td><td>云冈石窟 → 大同</td><td>鄂尔多斯 → 乌兰察布</td><td>乌兰察布市区</td><td>—</td></tr>
+                <tr style="background:#e8f5e9"><td><strong>8/5</strong></td><td><strong>三</strong></td><td colspan="2"><strong>大同 → 乌兰哈达火山，全体乌兰察布会合</strong></td><td>乌兰察布市区</td><td><strong>🤝 乌兰察布会合</strong></td></tr>
+                <tr><td>8/6</td><td>四</td><td colspan="2">辉腾锡勒黄花沟</td><td>乌兰察布市区</td><td>—</td></tr>
+                <tr><td>8/7</td><td>五</td><td colspan="2">林胡古塞 → 呼和浩特</td><td>呼和浩特市区</td><td>—</td></tr>
+                <tr><td>8/8</td><td>六</td><td colspan="2">敕勒川草原 → 还车</td><td>呼市东站欢阁酒店（已定）</td><td>—</td></tr>
+                <tr><td>8/9</td><td>日</td><td colspan="2">呼和浩特 ✈️ 返程</td><td>—</td><td>—</td></tr>
+            </table>
+            </div>
+            <p class="price-note">说明：成员A/B 仍按原计划 7/29 从石家庄出发，7/31 台怀镇与成员B 会合；8/4 成员C 赶到乌兰察布市区，8/5 大部队到乌兰察布与成员C 会合。</p>
+        </div>
+
+        <!-- 天气 -->
+        <div class="card">
+            <div class="card-title">🌤️ 天气与穿衣</div>
+            <div class="highlight-box green">
+                <h3>总体</h3>
+                <p>8 月初呼和浩特白天 <strong>24~32°C</strong>，夜间 <strong>14~19°C</strong>；沙漠白天更热 <strong>28~35°C</strong>，但风大不闷；草原/火山 <strong>18~25°C</strong>，早晚凉。7~8 月为雷雨高发期，午后可能有阵雨；紫外线极强。</p>
+            </div>
+            <div class="table-wrap">
+            <table>
+                <tr><th>地点</th><th>白天</th><th>夜间</th><th>穿衣要点</th></tr>
+                <tr><td>呼和浩特</td><td>24~32°C</td><td>14~19°C</td><td>短袖+薄外套</td></tr>
+                <tr><td>响沙湾沙漠</td><td>28~35°C</td><td>18~22°C</td><td>防晒长袖、长裤、遮阳帽</td></tr>
+                <tr><td>苏泊罕草原</td><td>22~28°C</td><td>12~17°C</td><td>长袖+防风外套</td></tr>
+                <tr><td>乌兰哈达火山</td><td>24~27°C</td><td>13~16°C</td><td>无遮阴，防晒防风</td></tr>
+                <tr><td>辉腾锡勒黄花沟</td><td>18~22°C</td><td>8~12°C</td><td>薄羽绒或抓绒，备雨具</td></tr>
+            </table>
+            </div>
+        </div>
+
+        <!-- 成员C 专属 8/1~8/4 -->
+        <div class="card">
+            <div class="card-title">👩‍👧‍👧 成员C 专属：8/1~8/4 呼市周边亲子自驾</div>
+
+            <div class="highlight-box blue">
+                <h3>🚗 租车信息</h3>
+                <p><strong>取车</strong>：8/1（六）09:00 呼和浩特东站/机场附近<br>
+                <strong>还车</strong>：8/8（六）呼和浩特市区（与大部队一起异地还车）<br>
+                <strong>建议车型</strong>：SUV 或底盘稍高的轿车（国道/沙漠入口路段好走）</p>
+            </div>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-date">8/1 周六 · 呼和浩特 → 响沙湾</div>
+                    <div class="timeline-meta">
+                        <span class="meta-chip">约 200 km</span>
+                        <span class="meta-chip">车程 5~6 h（边走边玩）</span>
+                        <span class="meta-chip">宿达拉特旗</span>
+                    </div>
+                    <div class="timeline-content">
+                        <p><strong>09:00</strong> 取车，从呼和浩特东站出发。</p>
+                        <p><strong>路线</strong>：呼和浩特 → G209 国道 → 和林格尔 → 蒙牛工业旅游区 → 托克托县（河口古镇/黄河边） → 沿黄公路 → 达拉特旗。</p>
+                        <div class="route-line">
+                            <strong>路段 1</strong>：呼和浩特 → 和林格尔县（约 50 km）<br>
+                            <span class="road-type national">国道 G209</span> 大车较多但路况好，约 1 h。
+                        </div>
+                        <div class="route-line">
+                            <strong>路段 2</strong>：和林格尔 → 蒙牛工业旅游区（约 10 km 绕路）<br>
+                            <span class="road-type national">国道/县道</span> 免费参观，需提前预约。
+                        </div>
+                        <div class="route-line">
+                            <strong>路段 3</strong>：和林格尔 → 托克托县河口古镇（约 70 km）<br>
+                            <span class="road-type national">国道/省道</span> 黄河边免费古镇，适合午餐。
+                        </div>
+                        <div class="route-line">
+                            <strong>路段 4</strong>：托克托 → 达拉特旗（约 70 km）<br>
+                            <span class="road-type national">沿黄公路/省道</span> 沿黄河行驶，约 1.5 h。
+                        </div>
+                        <div class="highlight-box">
+                            <h3>🐄 蒙牛工业旅游区</h3>
+                            <p><strong>地址</strong>：呼和浩特市和林格尔县盛乐经济园区<br>
+                            <strong>门票</strong>：免费<br>
+                            <strong>开放时间</strong>：9:10-12:00 / 13:30-16:00（以当日公告为准）<br>
+                            <strong>预约</strong>：至少提前一天预约，电话 <strong>0471-7390199</strong> 或蒙牛官网<br>
+                            <strong>适合小孩</strong>：看全自动生产线、免费雪糕/酸奶小礼品，参观约 1~1.5 h。</p>
+                        </div>
+                        <div class="highlight-box">
+                            <h3>🏘️ 河口古镇</h3>
+                            <p><strong>地址</strong>：托克托县黄河边<br>
+                            <strong>门票</strong>：免费<br>
+                            <strong>玩法</strong>：黄河边走走、看老码头、吃黄河鲤鱼，约 1 h。<br>
+                            <strong>注意</strong>：带小孩注意安全，不要靠近深水区。</p>
+                        </div>
+                        <div class="kid-tip-inline"><h4>👨‍👩‍👧‍👧 亲子节奏</h4>👶4 岁：看奶牛雕塑、吃雪糕、黄河边扔石子 · 👧8 岁：数生产线机器人、找古镇老建筑 · 全程不赶路，午休可以在车上</div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-date">8/2 周日 · 响沙湾一日</div>
+                    <div class="timeline-meta">
+                        <span class="meta-chip">游玩 4~5 h</span>
+                        <span class="meta-chip">宿东胜区</span>
+                        <span class="meta-chip warn">悠闲单岛</span>
+                    </div>
+                    <div class="timeline-content">
+                        <p><strong>08:30</strong> 从达拉特旗出发，约 30 km 到响沙湾景区。</p>
+                        <p><strong>建议只玩一个岛</strong>：带娃悠闲为主，推荐 <strong>悦沙岛</strong>（水乐园、小火车、沙雕、演出）或 <strong>仙沙岛</strong>（骑骆驼、滑沙、沙漠小火车）。</p>
+                        <div class="highlight-box">
+                            <h3>🎫 响沙湾门票建议</h3>
+                            <p><strong>不推荐双岛联票</strong>，带小孩跑两个岛太累。</p>
+                            <p><strong>推荐单岛套票</strong>：</p>
+                            <ul style="margin-left:20px;margin-top:8px;color:#555">
+                                <li>成人：悦沙岛套票约 <strong>¥280</strong> / 仙沙岛套票约 <strong>¥260~320</strong></li>
+                                <li>4 岁（1.1 m 以下或 6 周岁以下）：<strong>免门票+索道</strong>，骑骆驼可能需补约 ¥60</li>
+                                <li>8 岁（1.1~1.4 m）：买儿童票，约 <strong>¥210</strong>（含索道+单岛）</li>
+                            </ul>
+                            <p style="margin-top:8px"><strong>官方购票</strong>：携程/美团/响沙湾官方小程序，提前 1 天购买更稳。</p>
+                        </div>
+                        <div class="highlight-box green">
+                            <h3>🐫 4 岁小孩能不能骑骆驼？</h3>
+                            <p><strong>一般要求 1.1 m 以上或 6 岁以上</strong>。4 岁大概率不能单独骑，但现场可能允许大人抱着一起骑（以景区当天规定为准）。<br>
+                            即使不骑骆驼，也有足够项目：沙漠小火车、滑沙、挖沙、水乐园、沙雕、看《鄂尔多斯婚礼》演出。</p>
+                        </div>
+                        <div class="highlight-box">
+                            <h3>🎒 沙漠装备清单</h3>
+                            <ul class="checklist">
+                                <li>防晒霜 SPF50+、太阳镜、遮阳帽（必备）</li>
+                                <li>防沙鞋套或高帮运动鞋（景区鞋套约 ¥15/双）</li>
+                                <li>口罩/魔术头巾（防风沙）</li>
+                                <li>泳衣（悦沙岛水乐园用）</li>
+                                <li>充足的水、零食、湿巾</li>
+                                <li>薄外套（沙漠风大，傍晚凉）</li>
+                                <li>儿童推车不建议带进沙漠</li>
+                            </ul>
+                        </div>
+                        <p><strong>下午 17:00</strong> 左右离开，开车约 50 km 到鄂尔多斯东胜区住宿。</p>
+                        <div class="route-line">
+                            <strong>达拉特旗 → 响沙湾</strong>：约 30 km，<span class="road-type national">省道</span>，路况好。<br>
+                            <strong>响沙湾 → 东胜区</strong>：约 50 km，<span class="road-type national">国道/省道</span>，约 1 h。
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-date">8/3 周一 · 苏泊罕草原</div>
+                    <div class="timeline-meta">
+                        <span class="meta-chip">约 130 km</span>
+                        <span class="meta-chip">车程 2 h</span>
+                        <span class="meta-chip">宿东胜/伊金霍洛旗</span>
+                    </div>
+                    <div class="timeline-content">
+                        <p><strong>09:00</strong> 东胜区出发，前往 <strong>苏泊罕草原</strong>。</p>
+                        <p>苏泊罕草原比黄花沟更平缓、游客更少，适合带小孩骑马、坐草原小火车、射箭、穿蒙古袍拍照。</p>
+                        <div class="highlight-box">
+                            <h3>🌿 苏泊罕草原</h3>
+                            <p><strong>门票</strong>：约 ¥60~120（含不同套票）<br>
+                            <strong>儿童</strong>：1.2 m 以下通常免费<br>
+                            <strong>玩法</strong>：草原小火车、骑马（约 ¥100~200）、射箭、蒙古包参观<br>
+                            <strong>时长</strong>：3~4 h</p>
+                        </div>
+                        <div class="route-line">
+                            <strong>东胜区 → 苏泊罕草原</strong>：约 130 km，<span class="road-type national">国道/省道</span>，约 2 h。<br>
+                            <strong>推荐</strong>：走 G210 / S214，路况较好，可一路看草原风光。
+                        </div>
+                        <p><strong>下午</strong> 返回东胜区或伊金霍洛旗住宿，方便第二天返程。</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-date">8/4 周二 · 鄂尔多斯 → 乌兰察布</div>
+                    <div class="timeline-meta">
+                        <span class="meta-chip">约 320 km</span>
+                        <span class="meta-chip">车程 4~5 h（边走边停）</span>
+                        <span class="meta-chip">宿乌兰察布市区</span>
+                    </div>
+                    <div class="timeline-content">
+                        <p><strong>09:00</strong> 东胜区出发，走高速前往乌兰察布市区。</p>
+                        <p><strong>推荐路线</strong>：东胜 → G18 荣乌高速 → G7 京新高速 → 乌兰察布。</p>
+                        <div class="route-line">
+                            <strong>东胜 → 乌兰察布</strong>：约 320 km，<span class="road-type highway">高速</span>，约 4 h。
+                        </div>
+                        <div class="highlight-box green">
+                            <h3>🛣️ 为什么不走国道回呼市？</h3>
+                            <p>8/4 需要赶到乌兰察布与大部队会合，高速更稳、更快；带小孩连续开国道 5~6 小时太累。如果特别想走国道，可以走 G109 → 准格尔旗 → 清水河 → 和林格尔 → 乌兰察布，但会多 1~2 h。</p>
+                        </div>
+                        <p><strong>傍晚</strong> 到达乌兰察布市区，休整，准备 8/5 与亲戚会合。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 8/5 后共同行程 -->
+        <div class="card">
+            <div class="card-title">🤝 8/5 后 · 三组会合共同行程</div>
+            <div class="highlight-box green">
+                <h3>会合点：8/5 乌兰察布</h3>
+                <p>大部队（成员A/B 从大同方向来）经乌兰哈达火山后，傍晚到乌兰察布市区与成员C 会合。8/5 一早成员C 也可以再去乌兰哈达火山附近，也可以直接乌兰察布市区等。</p>
+            </div>
+            <div class="timeline">
+                <div class="timeline-item meet">
+                    <div class="timeline-date meet">8/5 周三 · 乌兰哈达火山 · 乌兰察布会合</div>
+                    <div class="timeline-meta">
+                        <span class="meta-chip">约 80 km</span>
+                        <span class="meta-chip">1.5 h</span>
+                        <span class="meta-chip">宿乌兰察布市区</span>
+                        <span class="meta-chip meet">🤝 乌兰察布会合</span>
+                    </div>
+                    <div class="timeline-content">
+                        <p><strong>成员A/B</strong>：大同 → 乌兰哈达火山（约 220 km，高速）→ 乌兰察布市区。</p>
+                        <p><strong>成员C</strong>：可以睡个懒觉，从乌兰察布市区去乌兰哈达火山（约 80 km，1.5 h），也可以在市区酒店等大家。</p>
+                        <div class="route-line">
+                            <strong>乌兰察布 → 乌兰哈达火山</strong>：约 80 km，<span class="road-type highway">高速/国道</span>，约 1.5 h。
+                        </div>
+                        <p><strong>玩法</strong>：3 号火山（有栈道，适合小孩）、5 号火山（可徒步）、6 号火山（黑火山，拍照像火星）。宇航服拍照最受欢迎。</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">8/6 周四 · 辉腾锡勒黄花沟</div>
+                    <div class="timeline-meta">
+                        <span class="meta-chip">约 80 km</span>
+                        <span class="meta-chip">1.5 h</span>
+                        <span class="meta-chip">宿乌兰察布</span>
+                    </div>
+                    <div class="timeline-content">
+                        <p>乌兰察布 → 黄花沟，草原小火车、缆车、骑马，海拔 2100m，全天 18~22°C，带外套。</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">8/7 周五 · 林胡古塞 → 呼和浩特</div>
+                    <div class="timeline-meta">
+                        <span class="meta-chip">约 250 km</span>
+                        <span class="meta-chip">当日较赶</span>
+                        <span class="meta-chip">宿呼和浩特</span>
+                    </div>
+                    <div class="timeline-content">
+                        <p>乌兰察布 → 林胡古塞（森林、索道、玻璃桥）→ 呼和浩特。晚上逛塞上老街、吃烧麦。</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">8/8 周六 · 敕勒川草原 → 还车</div>
+                    <div class="timeline-meta">
+                        <span class="meta-chip">约 40 km</span>
+                        <span class="meta-chip warn">异地还车</span>
+                        <span class="meta-chip">宿呼市东站欢阁酒店</span>
+                    </div>
+                    <div class="timeline-content">
+                        <p>上午敕勒川草原骑马射箭；下午返回呼和浩特，两辆车异地还车。</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">8/9 周日 · 返程</div>
+                    <div class="timeline-content">
+                        <p>呼和浩特 ✈️ 南京/上海/合肥。成员C 从呼市直飞南京，提前 2 小时到机场。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 住宿 -->
+        <div class="card">
+            <div class="card-title">🏨 住宿区域</div>
+            <div class="table-wrap">
+            <table class="meet-table">
+                <tr><th>日期</th><th>城市</th><th>住宿区域</th><th>备注</th></tr>
+                <tr><td>7/31</td><td>呼和浩特</td><td>东站欢阁酒店（已定）</td><td>成员C 独自</td></tr>
+                <tr><td>8/1</td><td>达拉特旗</td><td>达拉特旗/树林召镇</td><td>距响沙湾约 30 km</td></tr>
+                <tr><td>8/2</td><td>鄂尔多斯</td><td>东胜区</td><td>市区吃饭方便</td></tr>
+                <tr><td>8/3</td><td>鄂尔多斯</td><td>东胜区/伊金霍洛旗</td><td>为第二天返程近</td></tr>
+                <tr><td>8/4</td><td>乌兰察布</td><td>集宁区/乌兰察布市区</td><td>准备会合</td></tr>
+                <tr><td>8/5~6</td><td>乌兰察布</td><td>集宁区/乌兰察布市区</td><td>连住两晚</td></tr>
+                <tr><td>8/7</td><td>呼和浩特</td><td>呼和浩特市区</td><td>近塞上老街/机场</td></tr>
+                <tr><td>8/8</td><td>呼和浩特</td><td>东站欢阁酒店（已定）</td><td>8/8 还车，8/9 返程</td></tr>
+            </table>
+            </div>
+            <p class="price-note">成员A/B 仍按原计划：7/29 石家庄、7/30 忻州、7/31~8/1 台怀镇、8/2~3 浑源、8/4 大同。</p>
+        </div>
+
+        <!-- 费用 -->
+        <div class="card">
+            <div class="card-title">💰 成员C 费用粗算（一大两小）</div>
+            <table>
+                <tr><th>项目</th><th>估算</th></tr>
+                <tr><td>南京 ↔ 呼和浩特机票（1 大 + 2 小）</td><td>¥2,500~4,500</td></tr>
+                <tr><td>租车 7 天 + 保险</td><td>¥1,500~2,500</td></tr>
+                <tr><td>油费</td><td>¥600~900</td></tr>
+                <tr><td>住宿 7 晚（4 晚已定 + 3 晚自理）</td><td>¥1,200~2,000</td></tr>
+                <tr><td>门票（响沙湾、苏泊罕等）</td><td>¥600~1,000</td></tr>
+                <tr><td>餐饮</td><td>¥1,000~1,500</td></tr>
+                <tr><td><strong>合计</strong></td><td><strong>约 ¥7,000~12,000</strong></td></tr>
+            </table>
+            <p class="price-note">不含购物和额外娱乐项目（如骑骆驼、草原骑马等）。</p>
+        </div>
+
+        <!-- 避坑 -->
+        <div class="card">
+            <div class="card-title">⚠️ 重要避坑</div>
+            <div class="highlight-box red">
+                <h3>🔴 响沙湾</h3>
+                <p>① 不要买双岛联票，带小孩一个岛足够<br>
+                ② 4 岁小孩免门票索道，但骑骆驼要现场问身高/年龄限制<br>
+                ③ 沙漠太阳毒，务必防晒；建议上午 9:00 前或下午 15:00 后进园<br>
+                ④ 景区餐饮贵，可自带干粮和水</p>
+            </div>
+            <div class="highlight-box">
+                <h3>🟡 国道自驾</h3>
+                <p>① 呼和浩特→和林格尔 G209 大车多，保持车距<br>
+                ② 沿黄公路部分路段窄，注意会车<br>
+                ③ 沙漠/草原路段无信号，提前下载离线地图</p>
+            </div>
+            <div class="highlight-box green">
+                <h3>🟢 亲子安全</h3>
+                <p>① 沙漠里不要让孩子离开视线，沙丘落差大<br>
+                ② 骑马必须选有安全护具的正规项目<br>
+                ③ 草原/火山风大，注意保暖和防晒<br>
+                ④ 备足常用药品、晕车贴、肠胃药</p>
+            </div>
+        </div>
+
+        <!-- 行李清单 -->
+        <div class="card">
+            <div class="card-title">🎒 行李清单</div>
+            <ul class="checklist">
+                <li>身份证、户口本（儿童坐飞机/住宿）</li>
+                <li>驾驶证、行驶证、租车合同</li>
+                <li>防晒霜 SPF50+、太阳镜、遮阳帽</li>
+                <li>防沙鞋套/高帮运动鞋、口罩/魔术头巾</li>
+                <li>泳衣（悦沙岛水乐园）</li>
+                <li>薄冲锋衣/抓绒（草原/火山早晚凉）</li>
+                <li>折叠伞或轻便雨衣</li>
+                <li>充足的水、零食、湿巾</li>
+                <li>充电宝、车载充电器</li>
+                <li>常用药品、肠胃药、晕车贴、创可贴</li>
+            </ul>
+        </div>
+
+        <!-- 预约清单 -->
+        <div class="card">
+            <div class="card-title">✅ 出发前必须预约/确认</div>
+            <ul class="checklist">
+                <li>蒙牛工业旅游区：提前 1 天电话预约 0471-7390199</li>
+                <li>响沙湾门票：提前 1 天在携程/美团/官方小程序购买单岛套票</li>
+                <li>苏泊罕草原：可现场购票，也可提前网购</li>
+                <li>租车：确认 8/1 09:00 取车地点、车型、安全座椅</li>
+                <li>8/5 会合：与成员A/B 确认到达呼和浩特大体时间</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>晋蒙环线自驾攻略 · 呼和浩特进出亲子版</p>
+        <p style="margin-top:12px">© 2026 旅行记录 · 修订 2026-07-19</p>
+    </div>
+</body>
+</html>
